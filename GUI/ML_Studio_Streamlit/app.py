@@ -28,9 +28,7 @@ BASE = Path(__file__).parent
 MODELS_DIR = BASE / "models"
 DATA_DIR = BASE / "data"
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Themes
-# ──────────────────────────────────────────────────────────────────────────────
+
 PAGES = {
     "home": dict(label="Home", icon="🧪", rgb="167,139,250", accent="#A78BFA", accent2="#38BDF8", accent_text="#7C3AED"),
     "insurance": dict(label="Insurance Cost", icon="🩺", rgb="45,212,191", accent="#2DD4BF", accent2="#38BDF8", accent_text="#0F766E"),
@@ -209,9 +207,7 @@ def inject_css(page_theme: dict):
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# UI helpers
-# ──────────────────────────────────────────────────────────────────────────────
+
 def topbar(back: bool = True):
     left, mid, right = st.columns([4, 1.4, 1.5], vertical_alignment="center")
     left.markdown(
@@ -269,9 +265,6 @@ page = st.session_state.page
 inject_css(PAGES[page])
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# HOME
-# ══════════════════════════════════════════════════════════════════════════════
 def page_home():
     topbar(back=False)
     hero(
@@ -311,9 +304,7 @@ def page_home():
         c.markdown("**3 · Explain**  \nCharts, contributing words and model comparisons, not just a label.")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# INSURANCE
-# ══════════════════════════════════════════════════════════════════════════════
+
 def predict_insurance(pkg: dict, frame: pd.DataFrame) -> np.ndarray:
     xn = pkg["scaler"].transform(frame[pkg["num_cols"]])
     xc = pkg["encoder"].transform(frame[pkg["cat_cols"]])
@@ -469,7 +460,7 @@ def page_insurance():
         chart(c3, "reg", f3, 320)
         chart(c4, "kids", f4, 320)
 
-    # ── tab 2 ────────────────────────────────────────────────────────────────
+    
     with tab2:
         df = load_insurance_df()
         if df is None:
@@ -523,7 +514,7 @@ def page_insurance():
             chart(r3[0], "d_corr", fe, 360)
             chart(r3[1], "d_mean", ff, 360)
 
-    # ── tab 3 ────────────────────────────────────────────────────────────────
+  
     with tab3:
         ev = insurance_eval(load_insurance_df())
         m = pkg.get("metrics", {})
@@ -578,9 +569,7 @@ def page_insurance():
                 st.caption("An educational estimate, not an insurance quote.")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# SPAM
-# ══════════════════════════════════════════════════════════════════════════════
+
 _STOP = set(ENGLISH_STOP_WORDS) - {"no", "not", "nor", "never"}
 _PUNCT = str.maketrans("", "", string.punctuation)
 
@@ -764,9 +753,7 @@ def page_spam():
         st.caption("Words that appear in your message are drawn in the neutral text color.")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# FRUITS
-# ══════════════════════════════════════════════════════════════════════════════
+
 FRUIT_EMOJI = {"Cherry": "🍒", "Peach": "🍑", "Pepper": "🫑", "Tomato": "🍅"}
 FRUIT_COLOR = {"Cherry": "#FB7185", "Peach": "#FDBA74", "Pepper": "#A3E635", "Tomato": "#F87171"}
 
@@ -925,7 +912,7 @@ def page_fruits():
         chart(r[1], "fr_polar", f6, 380)
 
 
-# Embedded copy of insurance.csv (gzip + base64) used when no csv file is found
+
 _INSURANCE_B64 = (
     "H4sIAPklC2sC/4Vd27IkuW18P99yooLEhZfPke2xpLCljdi1w/bfG8mqLoIEZ1aPq57uU0Xilkgk/vLXH99//Pjf73/5x9+///Vv"
     "f//Pf/v9xz+///jHb//x4/fv33/89e+//dP+819+/+uPP75y//73H//4y3/++KZ69e/0/X8//vj+47f//q+//c+PP/7rO5fW5Ook"
@@ -1137,5 +1124,4 @@ _INSURANCE_B64 = (
 )
 
 
-# ──────────────────────────────────────────────────────────────────────────────
 {"home": page_home, "insurance": page_insurance, "spam": page_spam, "fruits": page_fruits}[page]()
